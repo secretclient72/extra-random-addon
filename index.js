@@ -34,7 +34,7 @@ export function randrandint(){
     return randint(min,max)
 }
 export function rand_colour_rgb(){
-    return ""+randint(0,255)+" "+randint(0,255)+" "+randint(0,255)+""
+    return `${randint(0,255)} ${randint(0,255)} ${randint(0,255)}`
 }
 export function choice(array){
     if (Array.isArray(array)){
@@ -45,7 +45,7 @@ export function choice(array){
     }
 }
 export function rand_colour_hex(){
-    return "#"+choice([0,1,2,3,4,5,6,7,8,9,'a','b','c','d','e','f'])+""+choice([0,1,2,3,4,5,6,7,8,9,'a','b','c','d','e','f'])+""+choice([0,1,2,3,4,5,6,7,8,9,'a','b','c','d','e','f'])+""+choice([0,1,2,3,4,5,6,7,8,9,'a','b','c','d','e','f'])+""+choice([0,1,2,3,4,5,6,7,8,9,'a','b','c','d','e','f'])+""+choice([0,1,2,3,4,5,6,7,8,9,'a','b','c','d','e','f'])+""
+    return `#${choice([0,1,2,3,4,5,6,7,8,9,'a','b','c','d','e','f'])}${choice([0,1,2,3,4,5,6,7,8,9,'a','b','c','d','e','f'])}${choice([0,1,2,3,4,5,6,7,8,9,'a','b','c','d','e','f'])}${choice([0,1,2,3,4,5,6,7,8,9,'a','b','c','d','e','f'])}${choice([0,1,2,3,4,5,6,7,8,9,'a','b','c','d','e','f'])}${choice([0,1,2,3,4,5,6,7,8,9,'a','b','c','d','e','f'])}`
 }
 export function rand_boolean(){
     return choice([true,false])
@@ -67,4 +67,30 @@ export function shuffle(array){
         }
         else {console.log(err)}
     }
+}
+export function weighted_choice(data){
+    if (typeof data === "object"){
+        let format = data.format ?? "percent"
+        if (data.format in data) delete data.format
+        if (format === "percent"){
+            for (let i in data){
+                data[i] = Number(data[i].slice(0,-1))
+            }
+        }
+        else if (format === "decimal"){
+            for (let i in data){
+                data[i] *= 100
+            }
+        }
+        const array = []
+        for (let index of Object.entries(data)){
+            if (!(Number.isNaN(index[1]))){
+                for (let i = 1; i !== index[1]; i++){
+                    array.push(index[0])
+                }
+            }
+        }
+        return choice(array)
+    }
+    else {console.error("Error: parameter is not an object.")}
 }

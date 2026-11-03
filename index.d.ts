@@ -20,4 +20,6 @@ export declare function rand_boolean(): boolean;
 
 export declare function shuffle<T>(array: T[]): void;
 
+export declare function weighted_choice(data: object): string;
+
 declare module 'extra-random-addon'

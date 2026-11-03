@@ -156,6 +156,14 @@ import * from "extra-random-addon"
   shuffle(array) // 2,4,3,5,1 etc
   ``` 
 
+- #### weighted_choice(data)
+  
+  Basically choice() but can be made more biased. Parameter has to be an object. "format" property is optional (defaults to "percent") but set it to "decimal" to add decimal weights.
+
+  ```js
+  const object = {format: "decimal", html: 0.2, css: 0.2, js: 0.6}
+  console.log(weighted_choice(object)) // 20% chance for html and css each, 60% chance for js
+  ```
 ## Update Log
 
 ```
