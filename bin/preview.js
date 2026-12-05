@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { randint, randfloat, randrandint, rand_colour_rgb, rand_colour_hex, minimum, maximum, letters, choice, rand_boolean, shuffle, weighted_choice } from "extra-random-addon"
+import { randint, randfloat, randrandint, rand_colour_rgb, rand_colour_hex, minimum, maximum, letters, choice, rand_boolean, shuffle, weighted_choice, randStr } from "extra-random-addon"
 const args = process.argv.slice(2)
 if (args[0] === "randint"){
     const min = parseInt(args[1])
@@ -45,6 +45,10 @@ else if (args[0] === "weighted_choice"){
     let input = args[1]
     console.log(weighted_choice(input))
 }
+else if (args[0] === "randStr"){
+    let input = args[1]
+    console.log(randStr(input))
+}
 else if (args[0] === "help"){
     const help = 
     `Syntax:
@@ -59,6 +63,7 @@ else if (args[0] === "help"){
     npx preview-random choice <array>
     npx preview-random rand_boolean
     npx preview-random shuffle <array>
-    npx preview-random weighted_choice <data>`
+    npx preview-random weighted_choice <data>
+    npx preview-random randStr <options>`
     console.log(help)
 }

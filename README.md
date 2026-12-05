@@ -161,9 +161,27 @@ import * from "extra-random-addon"
   Basically choice() but can be made more biased. Parameter has to be an object. "format" property is optional (defaults to "percent") but set it to "decimal" to add decimal weights.
 
   ```js
-  const object = {format: "decimal", html: 0.2, css: 0.2, js: 0.6}
+  const object = {
+    format: "decimal",
+    html: 0.2, 
+    css: 0.2, 
+    js: 0.6
+  }
   console.log(weighted_choice(object)) // 20% chance for html and css each, 60% chance for js
   ```
+
+- #### randStr(options)
+  
+  Returns a random string which can be specified by options.lngth. Also specific chars can be plugged in with options.chars.
+
+  ```js
+  const str = randStr({
+    lngth: 9, 
+    chars: "\w+\d+"
+  })
+  console.log(str) // jh43rluq9 etc
+  ```
+
 ## Update Log
 
 ```

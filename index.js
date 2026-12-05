@@ -94,3 +94,24 @@ export function weighted_choice(data){
     }
     else {console.error("Error: parameter is not an object.")}
 }
+export function randStr(options){
+    let output = "", array = []
+    if (!options.lngth) throw new Error("Needs length property to work.")
+    switch (options.chars.includes()){
+        case "w+":
+            for (let i of letters){
+                array.push(i)
+            }
+            array.push("_")
+        case "d+":
+            for (let i of [0,1,2,3,4,5,6,7,8,9]){
+                array.push(i)
+            }
+        case "s+":
+            array.push("\s")
+    }
+    for (let i = 1; i < options.lngth; i++){
+        output += choice(array)
+    }
+    return output
+}

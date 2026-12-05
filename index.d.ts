@@ -6,7 +6,7 @@ export declare let minimum: number;
 
 export declare let maximum: number;
 
-export declare const letters: Array;
+export declare const letters: Array<string>;
 
 export declare function randrandint(): number;
 
@@ -21,5 +21,7 @@ export declare function rand_boolean(): boolean;
 export declare function shuffle<T>(array: T[]): void;
 
 export declare function weighted_choice(data: object): string;
+
+export declare function randStr(options: object): string;
 
 declare module 'extra-random-addon'
